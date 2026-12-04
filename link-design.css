@@ -1,0 +1,197 @@
+:root{--ink:#1a3529;--green:#194b39;--muted:#506358;--ivory:#f8f7ef;--paper:#fffefa;--sage:#ebefe3;--line:#cad6c8;--lime:#deea9b;font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;color:var(--ink);background:var(--ivory);font-size:100%}
+*{box-sizing:border-box}body{margin:0;line-height:1.65}a{color:inherit}button,a{-webkit-tap-highlight-color:transparent}a:focus-visible{outline:3px solid #ad591d;outline-offset:4px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.gate{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:1fr auto;padding:max(16px,env(safe-area-inset-top)) clamp(16px,5vw,48px) max(12px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% -10%,#e6ebdb 0,transparent 65%),var(--ivory)}
+.gate-main{width:min(100%,940px);align-self:center;justify-self:center;display:grid;gap:clamp(22px,5svh,50px);padding-block:12px}.gate-brand{text-align:center}.gate-brand img{display:block;width:clamp(44px,9svh,64px);height:auto;margin:auto;border-radius:10px;mix-blend-mode:multiply}.gate-brand h1{font-weight:760;letter-spacing:.11em;padding-left:.11em;font-size:clamp(2.35rem,8vw,3.9rem);line-height:1.1;margin:.28rem 0 .25rem}.gate-brand p,.gate-footer{color:var(--muted);margin:0;font-size:.88rem;letter-spacing:.14em}.gate-footer{text-align:center;padding-block:4px}.gate-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}.gate-card{min-height:101px;padding:16px clamp(17px,3vw,24px);display:flex;flex-direction:column;justify-content:center;border-radius:14px;text-decoration:none;border:1px solid var(--line);transition:background .15s ease,box-shadow .15s ease}.gate-card.primary{background:var(--green);color:white;border-color:var(--green)}.gate-card.secondary{background:var(--paper)}.gate-card:hover{box-shadow:0 5px 14px #193f251a}.gate-card.primary:hover{background:#123c2d}.gate-card.secondary:hover{background:#eef2e5}.gate-card .name{font-size:clamp(1.13rem,4.8vw,1.55rem);font-weight:730;line-height:1.4}.gate-card .hint{font-size:.9rem;margin-top:6px}.primary .hint{color:#deeadf}.secondary .hint{color:var(--muted)}
+@media(max-width:680px){.gate-main{max-width:470px}.gate-choices{grid-template-columns:1fr}}
+@media(max-height:500px){.gate-main{gap:14px;padding-block:4px}.gate-brand img{max-height:55px;width:auto}.gate-brand h1{font-size:2rem}.gate-card{min-height:76px;padding-block:9px}.gate-choices{gap:8px}}
+.shell{width:min(100% - 36px,1020px);margin:auto}.backbar{border-bottom:1px solid var(--line);background:var(--paper)}.backbar .shell{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px}.backbar a{text-decoration:underline;text-underline-offset:3px}.backbar strong{letter-spacing:.07em}.detail-hero{background:var(--green);color:white}.hero-split{display:grid;grid-template-columns:1.1fr .9fr;gap:25px;align-items:center;padding-block:38px}.hero-split img{width:100%;height:250px;object-fit:cover;border-radius:12px}.hero-split h1,.band h2{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;line-height:1.3;font-weight:600}.hero-split h1{font-size:clamp(2rem,5vw,3.65rem);margin:.2em 0}.gap{height:10px}.label{letter-spacing:.14em;font-size:.875rem;font-weight:650}.band{padding-block:40px}.band.tint{background:var(--sage)}.band h2{font-size:clamp(1.55rem,4vw,2.38rem);margin:0 0 .6em}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}.tile,.placeholder{border:1px solid var(--line);background:var(--paper);padding:16px;border-radius:10px}.tile strong{display:block}.tile span,.placeholder span{color:var(--muted)}.tile.wide{grid-column:1/-1;background:#edf2e4}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}.placeholder{min-height:100px;display:grid;place-content:center;text-align:center}.placeholder strong,.placeholder span{display:block}.button{display:inline-block;padding:11px 18px;background:var(--lime);color:#193326;border-radius:8px;text-decoration:none;font-weight:700}.contact{background:var(--green);color:white}.contact p.lead{font-size:clamp(1.1rem,3.5vw,1.55rem);margin-bottom:.35em}.tel{font-size:clamp(1.6rem,6vw,2.7rem);line-height:1.3;font-weight:700;display:inline-block;text-underline-offset:.15em}.subfoot{padding:13px 0;color:var(--muted);text-align:center;font-size:.875rem}.about{max-width:680px}.about p{margin-bottom:1.05rem}
+@media(max-width:680px){.hero-split{grid-template-columns:1fr;gap:10px;padding-block:28px}.hero-split img{height:180px}.band{padding-block:28px}.backbar strong{font-size:.88rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.gate-card{flex-direction:row;justify-content:flex-start;align-items:center;gap:clamp(10px,2.2vw,18px)}
+.card-logo{--logo-tile-size:clamp(60px,7vw,81px);position:relative;display:block;flex:0 0 var(--logo-tile-size);width:var(--logo-tile-size);height:var(--logo-tile-size);background:#fff;border:1px solid #e2e8db;border-radius:9px}
+.card-logo img{position:absolute;inset:7px;display:block;width:calc(100% - 14px);height:calc(100% - 14px);max-height:none;object-fit:contain;object-position:center}
+.card-copy{display:flex;flex-direction:column;min-width:0}
+.page-brand{display:flex;gap:7px;align-items:center}.page-brand img{width:auto;height:36px;object-fit:contain}
+.kitchen-head{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+.kitchen-logo{display:block;width:clamp(108px,25vw,184px);height:auto;border-radius:16px;background:white;order:1}
+@media(max-width:540px){.kitchen-head{grid-template-columns:1fr}.kitchen-logo{order:-1}.gate-card .name{font-size:1.06rem}.gate-card .hint{font-size:.84rem}.page-brand span{display:none}}
+
+.gate-brand img{box-sizing:content-box;padding:6px;background:#fff;border-radius:8px;object-fit:contain}
+.page-brand img{display:block;box-sizing:content-box;padding:4px;object-fit:contain}
+.kitchen-logo{box-sizing:content-box;padding:6px;object-fit:contain;border-radius:12px;max-width:calc(100% - 12px)}
+
+/* 島ギャルキッチン: ロゴのローズピンクを、建設業とは別の配色に。 */
+.gate-card.kitchen-choice{background:#fff0f4;border-color:#e6a9bc;color:#6e1d3c}
+.gate-card.kitchen-choice:hover{background:#fce3ec;box-shadow:0 5px 14px #a02c571a}
+.gate-card.kitchen-choice .hint{color:#71384c}
+.gate-card.kitchen-choice .card-logo{border-color:#f3d0dd}
+.gate-card.kitchen-choice:focus-visible,.kitchen-page a:focus-visible{outline-color:#a52251}
+.kitchen-page{--ink:#4b2030;--muted:#744455;--green:#8e244b;--line:#edcbd8;--paper:#fff9fb;background:#fff9fb;color:var(--ink)}
+.kitchen-page .detail-hero{background:#fce7ef;color:#4b2030}
+.kitchen-page .detail-hero .label{color:#852344}
+.kitchen-page .kitchen-logo{box-shadow:0 0 0 1px #f0cbd9}
+.kitchen-page .button{background:#9f2853;color:#fff}
+.kitchen-page .button:hover{background:#7f1d40}
+.kitchen-page .contact{background:#8e244b;color:#fff}
+.kitchen-page .contact a:focus-visible{outline-color:#fff}
+
+
+/* A light, architectural palette: limestone, timber-light neutrals and evergreen. */
+.gate{
+  position:relative;isolation:isolate;overflow-x:clip;
+  background:#f4f3ed;
+  color:#244137;
+}
+.gate::before{
+  position:absolute;z-index:-1;inset:clamp(13px,3.25vw,46px);content:"";pointer-events:none;
+  border-left:1px solid #c3c6b6;border-right:1px solid #c3c6b6;opacity:.58;
+}
+.gate-main{width:min(100%,910px);max-width:910px;padding-inline:12px;gap:clamp(22px,6svh,54px)}
+.gate-brand{text-align:left}
+.gate-brand .gate-origin{
+  display:flex;align-items:center;gap:12px;color:#4c675c;font-size:.75rem;font-weight:700;
+  margin:0 0 clamp(7px,1.5svh,15px);letter-spacing:.24em;
+}
+.gate-origin::before{content:"";width:29px;height:1px;background:#6c8778}
+.gate-brand .gate-wordmark{
+  margin:0;padding-left:0;color:#193f33;
+  font-family:"Helvetica Neue",Arial,sans-serif;
+  font-size:clamp(4.75rem,15vw,10.1rem);font-weight:800;letter-spacing:-.045em;line-height:.94;
+  text-shadow:0 1px #224435,0 2px #3d5a4b,0 3px #779082,1px 6px 10px #324f4120;
+}
+.gate-choices{gap:clamp(11px,2vw,20px)}
+.gate-card{min-height:114px;border-radius:10px;padding:17px clamp(14px,2vw,23px);
+  box-shadow:0 5px 14px #33504714;transition:background .18s ease,box-shadow .18s ease,transform .18s ease}
+.gate-card.primary{border:1px solid #c8d5ca;border-top:3px solid #476f57;background:#f9fbf5;color:#1e4535}
+.gate-card.primary:hover{background:#eaf2e8}
+.gate-card.primary .hint{color:#4d6757}
+.gate-card.kitchen-choice{border:1px solid #e9c8d2;border-top:3px solid #c26686;background:#fff5f8;color:#641d3b}
+.gate-card.kitchen-choice:hover{background:#fbe9ef;box-shadow:0 8px 18px #6d34541b}
+.gate-card.kitchen-choice .hint{color:#77445a}
+.gate-card:hover{transform:translateY(-2px);box-shadow:0 8px 19px #30463a22}
+.gate-card .name{font-size:clamp(1.1rem,2vw,1.4rem);letter-spacing:.015em}
+.gate-card .hint{font-size:.875rem}
+.gate-card.kitchen-choice .name{font-size:clamp(1rem,1.52vw,1.23rem);text-wrap:balance}
+.gate-card .card-logo{--logo-tile-size:clamp(56px,7vw,75px)}
+.gate-footer{color:#607267;padding-bottom:14px}
+@media(max-width:680px){
+  .gate-main{max-width:459px;gap:clamp(24px,5svh,40px);padding-inline:4px}
+  .gate-brand .gate-wordmark{font-size:clamp(4.6rem,17vw,7.25rem)}
+  .gate-card{min-height:86px;padding:10px 12px}
+  .gate-card .hint{font-size:.82rem}
+  .gate-card.kitchen-choice .name{font-size:clamp(1rem,4.25vw,1.18rem)}
+}
+@media(max-height:500px){
+  .gate-main{gap:17px;padding-block:5px}.gate-brand .gate-wordmark{font-size:clamp(3.85rem,14vw,6.3rem)}
+  .gate-card{min-height:76px;padding-block:7px}.gate-card .card-logo{--logo-tile-size:55px}
+  .gate-footer{padding-bottom:5px}
+}
+@media(prefers-reduced-motion:reduce){.gate-card:hover{transform:none}}
+
+/* Detail pages: retain the green / pink identity without heavy dark panels. */
+body:not(.gate){background:#fcfbf6}
+.backbar .shell{min-height:70px}
+.backbar a{text-underline-offset:.25em}
+.detail-hero{background:#eaf0e7;color:#1b3b2e;border-bottom:1px solid #cfdbcf}
+.hero-split{gap:clamp(21px,4.4vw,52px);padding-block:clamp(32px,6vw,66px)}
+.hero-split img{height:clamp(196px,27vw,345px);border-radius:7px;box-shadow:0 9px 23px #1a332326}
+.hero-split h1,.kitchen-head h1,.band h2{font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif;letter-spacing:.025em}
+.hero-split h1{line-height:1.28;font-size:clamp(2rem,4.8vw,3.55rem)}
+.band{padding-block:clamp(30px,5vw,58px)}
+.band.tint{background:#f0f2e8}
+.tile,.placeholder{border-radius:7px}
+.button{border-radius:5px;background:#254e39;color:#fff}
+.button:hover{background:#173f2b}
+.contact{background:#e2ece2;color:#1d4332;border-top:1px solid #cbd8ca}
+.kitchen-page{background:#fffbfc}
+.kitchen-page .detail-hero{background:#f9e7ee;color:#4b2030;border-color:#efd3dd}
+.kitchen-head{gap:clamp(22px,5vw,60px)}
+.kitchen-head h1{font-size:clamp(2rem,4.7vw,3.3rem);line-height:1.25;margin:.3em 0}
+.kitchen-page .kitchen-logo{box-shadow:0 8px 23px #723c5020}
+.kitchen-page .contact{background:#f5e2ea;color:#4b2030;border-color:#edcbd8}
+.kitchen-page .contact a:focus-visible{outline-color:#a52251}
+@media(max-width:680px){.hero-split img{height:192px}.backbar .shell{min-height:61px}}
+
+/* Small illustrations add warmth without becoming another layer of navigation. */
+.gate-card{position:relative}
+.gate-card .card-copy{flex:1 1 auto}
+.gate-illustration{flex:0 0 clamp(68px,8vw,105px);width:clamp(68px,8vw,105px);height:auto;display:block;object-fit:contain}
+.gate-card.kitchen-choice .name{text-wrap:balance}
+@media(min-width:681px) and (max-width:900px){.gate-illustration{flex-basis:58px;width:58px}}
+@media(max-width:680px){
+  .gate-card{gap:9px}
+  .gate-illustration{flex-basis:clamp(54px,17vw,76px);width:clamp(54px,17vw,76px)}
+  .gate-card .hint{text-wrap:pretty}
+}
+@media(max-width:350px){
+  .gate-card .card-logo{--logo-tile-size:47px}
+  .gate-card{padding-inline:9px}
+  .gate-illustration{flex-basis:49px;width:49px}
+}
+
+/* Three photographs cycle behind a stationary, light reading surface. */
+.gate-background{position:absolute;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.gate-scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:64% 53%;
+  filter:blur(3.5px) saturate(.79);transform:scale(1.025);opacity:0;transition:opacity 1.5s ease-in-out}
+.gate-scene.is-current{opacity:1}
+.gate-scene:nth-child(2){object-position:56% 57%}
+.gate-scene:nth-child(3){object-position:62% 50%}
+.gate-background::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,#faf9f1ed 0%,#f9f7efc9 37%,#f6f5ed80 72%,#f7f5ed64 100%),
+  linear-gradient(0deg,#f4f2ea95 0%,transparent 36%)}
+.gate-footer{display:flex;justify-content:center;gap:12px;align-items:center;color:#294539;line-height:1.35}
+.gate-pause{font:inherit;letter-spacing:normal;font-size:.78rem;min-height:30px;
+  color:#234237;background:#fcfbf2e8;border:1px solid #ffffffa8;border-radius:4px;padding:3px 9px;cursor:pointer}
+.gate-pause:hover{background:white}
+.gate-pause:focus-visible{outline:2px solid #2c624b;outline-offset:3px}
+@media(max-width:680px){
+  .gate-background::after{background:linear-gradient(180deg,#fffcf599 0%,#faf8f1bb 40%,#f5f3ead6 100%)}
+  .gate-scene{object-position:35% 53%}
+  .gate-scene:nth-child(2){object-position:56% 56%}
+  .gate-scene:nth-child(3){object-position:60% 51%}
+}
+@media(prefers-reduced-motion:reduce){.gate-scene{transition:none}}
+
+.gate-brand .gate-tagline{
+  margin:clamp(10px,2.5svh,25px) 0 0;
+  color:#193d30;
+  font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif;
+  font-size:clamp(1.54rem,3.5vw,2.9rem);
+  font-weight:700;
+  letter-spacing:.045em;
+  line-height:1.36;
+  text-shadow:0 1px 6px #fffdfa;
+}
+.gate-tagline span{display:block}
+@media(max-width:680px){.gate-brand .gate-tagline{font-size:clamp(1.45rem,6.2vw,2.3rem)}}
+@media(max-height:500px){.gate-brand .gate-tagline{margin-top:8px;font-size:clamp(1.3rem,5.5vw,2rem);line-height:1.27}}
+
+/* Center the original horizontal brand artwork; cast a shallow edge only on the ink. */
+.gate-brand{text-align:center}
+.gate-brand .gate-origin{justify-content:center}
+.gate-origin::after{content:"";width:29px;height:1px;background:#6c8778}
+.gate-logo-effects{position:absolute;pointer-events:none}
+.gate-brand .gate-wordmark{display:block;line-height:1;font-size:1rem}
+.gate-brand .gate-hero-logo{
+  box-sizing:border-box;display:block;
+  width:min(84%, clamp(248px,45vw,516px));height:auto;max-height:none;
+  margin:0 auto;padding:0;border-radius:0;background:none;mix-blend-mode:normal;
+  filter:url("#link-logo-depth");
+}
+.gate-brand .gate-tagline{text-shadow:0 0 12px #fffdf5,0 1px 3px #fffdfa}
+.gate-background::after{
+  background:radial-gradient(ellipse at 50% 47%,#fbf9f0ed 0%,#f9f7efad 45%,#f7f5ed59 100%),
+    linear-gradient(0deg,#f4f2ea95 0%,transparent 36%);
+}
+@media(max-width:680px){
+  .gate-brand .gate-hero-logo{width:min(88%,344px)}
+}
+@media(max-height:500px){
+  .gate-brand .gate-hero-logo{width:min(78%,330px)}
+}
+@media(forced-colors:active){.gate-brand .gate-hero-logo{filter:none}}
+
+/* The small printed title lets the handwritten name close the message. */
+.representative-signoff{display:flex;align-items:center;justify-content:flex-end;gap:clamp(9px,2vw,15px);margin-top:clamp(16px,3vw,27px);color:#234638}
+.representative-title{font-size:.88rem;font-weight:600;white-space:nowrap;letter-spacing:.12em}
+.representative-signature{display:block;width:clamp(142px,25vw,206px);max-width:calc(100% - 48px);height:auto}
